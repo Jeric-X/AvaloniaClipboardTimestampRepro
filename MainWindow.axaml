@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:AvaloniaClipboardTimestampRepro"
+        x:Class="AvaloniaClipboardTimestampRepro.MainWindow"
+        x:DataType="local:MainWindowViewModel"
+        Width="680"
+        Height="480"
+        MinWidth="520"
+        MinHeight="360"
+        Title="Avalonia Clipboard TIMESTAMP Repro">
+  <Grid Margin="16" RowDefinitions="Auto,Auto,*,Auto">
+    <TextBlock Text="Avalonia Clipboard TIMESTAMP minimal repro"
+               FontWeight="SemiBold" />
+
+    <StackPanel Grid.Row="1" Margin="0,12" Orientation="Horizontal" Spacing="8">
+      <Button Content="Copy random text (without TIMESTAMP)"
+              Command="{Binding CopyRandomValueCommand}" />
+      <Button Content="Get format list"
+              Command="{Binding RefreshFormatsCommand}" />
+      <Button Content="Get TIMESTAMP"
+              Command="{Binding GetTimestampCommand}" />
+    </StackPanel>
+
+    <Border Grid.Row="2"
+            BorderBrush="{DynamicResource ThemeBorderLowBrush}"
+            BorderThickness="1"
+            CornerRadius="4">
+      <ListBox ItemsSource="{Binding Formats}" />
+    </Border>
+
+    <TextBlock Grid.Row="3"
+               Margin="0,12,0,0"
+               Text="{Binding Status}"
+               TextWrapping="Wrap" />
+  </Grid>
+</Window>
